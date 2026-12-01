@@ -1,3 +1,20 @@
+# AI 幸运时刻
+
+把 `.xlsx` 名单放入项目里的 `人员名单/`。表头可用「姓名」和「公司名称」，公司名称可留空。
+
+1. 在项目目录运行 `npm run dev`，并打开 [本地抽奖页](http://localhost:5180)。
+2. 首次打开时，如果文件夹只有一份 Excel，页面会自动读取。多份文件可在「参与名单」中点击「读取人员名单文件夹」选取，然后保存。
+3. 点击「开始抽奖」抽出一位幸运嘉宾。已中奖人员会退出本轮，浏览器会保存名单和记录。需要重新抽取所有人时，在「中奖记录」里选择「开启新一轮」。
+
+名单有变动时，点击首页的「上传名单」，选取新 Excel 并保存。本轮中奖记录会保留。开奖和中奖记录会显示姓名及公司。
+
+直接用浏览器打开 `index.html` 也能上传名单和抽奖。也可以在「参与名单」里粘贴姓名。
+
+开发检查使用 `npm test`，静态构建使用 `npm run build`，输出位于 `dist/`。
+
+<details>
+<summary>饭点 Windows 旧版说明</summary>
+
 # 饭点 · Windows 桌面版
 
 独立可运行的 Windows x64 应用，沿用饭团小厨与答案餐盘设计。界面由应用内的 WebView2 显示，清单、筛选和记录由桌面程序保存为独立文件；不需要打开浏览器、安装 Node.js 或运行本地服务器。
@@ -80,3 +97,5 @@ Windows 构建使用系统 .NET Framework C# 编译器，不需要安装 Visual 
 `desktop/Program.cs` 是 Windows 宿主，`storage.js` 对接受限的本地读写和附近搜店接口，`state-codec.js` 负责备份校验。附近查询由 `desktop/NearbyService.cs` 连接 Overpass 服务。
 
 SDK 来源与实现依据：[微软 WebView2 包](https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.4314.35)、[微软 WinForms 集成指南](https://learn.microsoft.com/microsoft-edge/webview2/get-started/winforms)。分发目录附有 WebView2 的许可文件。
+
+</details>

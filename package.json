@@ -2,10 +2,10 @@
   "name": "food-time-studio",
   "version": "1.2.2",
   "private": true,
-  "description": "饭点：让饭团小厨帮你选一顿，独立本地设计版本。",
+  "description": "AI 幸运时刻：导入人员名单，随机抽取幸运嘉宾。",
   "scripts": {
     "dev": "node serve.cjs",
-    "test": "node --test tests/core.test.cjs tests/state-codec.test.cjs tests/storage.test.cjs",
+    "test": "node --test",
     "build": "node build.cjs",
     "build:windows": "node desktop/build-windows.cjs"
   }

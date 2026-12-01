@@ -5,6 +5,10 @@ node_modules/
 dist/
 design/
 
+# Keep the local Excel roster folder without committing participant data.
+/人员名单/*
+!/人员名单/.gitkeep
+
 # Keep the distributable packages, not the unpacked app or local data
 release/*
 !release/饭点-*-安装.exe
