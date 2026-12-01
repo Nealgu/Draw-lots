@@ -143,17 +143,18 @@
     $('draw-label').textContent = label;
   }
 
-  function displayParticipant({ name, company = '' }) {
+  function displayName(name) {
     screenName.textContent = name;
     screenName.classList.toggle('is-long', name.length > 9);
-    screenCompany.textContent = company;
-    screenCompany.hidden = !company;
   }
 
-  function setPhase(phase, label, participant, message = '') {
+  function setPhase(phase, label, { name, company = '' }, message = '') {
     stage.dataset.phase = phase;
     $('screen-label').textContent = label;
-    displayParticipant(participant);
+    displayName(name);
+    const revealedCompany = phase === 'revealed' ? company : '';
+    screenCompany.textContent = revealedCompany;
+    screenCompany.hidden = !revealedCompany;
     speechMessage.textContent = message;
     speechBubble.hidden = !message;
   }
@@ -228,7 +229,7 @@
       let nextIndex = Math.floor(Math.random() * eligible.length);
       if (nextIndex === previousIndex) nextIndex = (nextIndex + 1) % eligible.length;
       previousIndex = nextIndex;
-      displayParticipant(eligible[nextIndex]);
+      displayName(eligible[nextIndex].name);
       const progress = Math.min((performance.now() - start) / duration, 1);
       nameTimer = window.setTimeout(scrollName, 75 + 230 * progress ** 4);
     }
